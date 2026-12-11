@@ -5,108 +5,264 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Datenschutzerklärung & Impressum - Meine Edelmetalle</title>
     <style>
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            max-width: 800px;
-            margin: 0 auto;
-            padding: 24px 16px;
-            color: #222;
-            line-height: 1.7;
-            background: #fff;
+        :root {
+            color-scheme: dark;
+            --bg: #090c11;
+            --surface: #121820;
+            --surface-soft: #19212b;
+            --gold: #d5a62f;
+            --gold-light: #f0cf69;
+            --text: #f4f1e8;
+            --muted: #aeb6c2;
+            --border: rgba(213, 166, 47, 0.25);
         }
-        h1 { font-size: 1.8em; margin-bottom: 4px; }
-        h2 { font-size: 1.2em; margin-top: 32px; border-bottom: 1px solid #ddd; padding-bottom: 4px; }
-        p, li { font-size: 0.97em; }
-        .meta { color: #666; font-size: 0.9em; margin-bottom: 24px; }
-        a { color: #1a73e8; }
+
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: Inter, "Segoe UI", Roboto, Arial, sans-serif;
+            color: var(--text);
+            line-height: 1.7;
+            background:
+                radial-gradient(circle at 50% 0, rgba(213, 166, 47, 0.16), transparent 38rem),
+                linear-gradient(160deg, #090c11 0%, #111722 52%, #080b10 100%);
+        }
+
+        .page-shell {
+            width: min(920px, calc(100% - 32px));
+            margin: 0 auto;
+            padding: 32px 0 48px;
+        }
+
+        .brand-header {
+            display: grid;
+            grid-template-columns: 112px minmax(0, 1fr);
+            align-items: center;
+            gap: 24px;
+            padding: 28px;
+            margin-bottom: 20px;
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            background: linear-gradient(135deg, rgba(25, 33, 43, 0.96), rgba(10, 14, 19, 0.96));
+            box-shadow: 0 24px 70px rgba(0, 0, 0, 0.32);
+        }
+
+        .brand-logo {
+            width: 112px;
+            height: 112px;
+            object-fit: contain;
+            border-radius: 22px;
+            box-shadow: 0 12px 34px rgba(213, 166, 47, 0.18);
+        }
+
+        .brand-eyebrow {
+            margin: 0 0 5px;
+            color: var(--gold-light);
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+        }
+
+        .brand-title {
+            margin: 0;
+            font-size: clamp(1.55rem, 4vw, 2.45rem);
+            line-height: 1.15;
+        }
+
+        .brand-subtitle {
+            margin: 10px 0 0;
+            color: var(--muted);
+        }
+
+        .toolbar {
+            display: flex;
+            justify-content: flex-end;
+            margin-bottom: 16px;
+        }
 
         .lang-toggle {
             display: inline-flex;
-            gap: 8px;
-            background: #f5f7fa;
-            border: 1px solid #d9e0ea;
+            gap: 6px;
+            padding: 5px;
+            border: 1px solid var(--border);
             border-radius: 999px;
-            padding: 4px;
-            margin-bottom: 18px;
+            background: rgba(10, 14, 19, 0.86);
         }
+
         .lang-btn {
-            border: none;
-            background: transparent;
-            color: #334155;
-            padding: 8px 14px;
+            border: 0;
             border-radius: 999px;
-            font-size: 0.9rem;
+            padding: 9px 16px;
+            color: var(--muted);
+            background: transparent;
             cursor: pointer;
+            font: inherit;
+            font-weight: 650;
         }
+
+        .lang-btn:focus-visible {
+            outline: 3px solid rgba(240, 207, 105, 0.55);
+            outline-offset: 2px;
+        }
+
         .lang-btn.active {
-            background: #1a73e8;
-            color: #fff;
-            font-weight: 600;
+            color: #0a0d11;
+            background: linear-gradient(135deg, var(--gold-light), var(--gold));
+        }
+
+        main {
+            padding: clamp(22px, 5vw, 48px);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            background: rgba(18, 24, 32, 0.94);
+            box-shadow: 0 24px 70px rgba(0, 0, 0, 0.24);
+        }
+
+        h1 {
+            margin: 0 0 4px;
+            color: var(--gold-light);
+            font-size: clamp(1.65rem, 4vw, 2.15rem);
+        }
+
+        h2 {
+            margin: 34px 0 10px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid var(--border);
+            color: var(--text);
+            font-size: 1.2rem;
+        }
+
+        p, li { font-size: 0.98rem; }
+        ul { padding-left: 1.35rem; }
+        li::marker { color: var(--gold); }
+        .meta { color: var(--muted); font-size: 0.9rem; margin-bottom: 28px; }
+        a { color: var(--gold-light); text-underline-offset: 3px; }
+        a:hover { color: #fff0af; }
+
+        .source-note {
+            padding: 16px 18px;
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--gold);
+            border-radius: 12px;
+            background: var(--surface-soft);
+        }
+
+        hr {
+            margin: 48px 0;
+            border: 0;
+            border-top: 1px solid var(--border);
         }
 
         .lang-content { display: none; }
         .lang-content.active { display: block; }
+        .fine-print { margin-top: 40px; color: #87909d; font-size: 0.85rem; }
 
-        .fine-print {
-            font-size: 0.85em;
-            color: #888;
+        @media (max-width: 620px) {
+            .page-shell { width: min(100% - 20px, 920px); padding-top: 16px; }
+            .brand-header { grid-template-columns: 1fr; justify-items: center; text-align: center; padding: 24px 20px; }
+            .brand-logo { width: 96px; height: 96px; }
+            .toolbar { justify-content: center; }
+            main { border-radius: 18px; }
         }
     </style>
 </head>
 <body>
 
-<div class="lang-toggle" role="group" aria-label="Language Switch">
-    <button id="btn-de" class="lang-btn" type="button">Deutsch</button>
-    <button id="btn-en" class="lang-btn" type="button">English</button>
+<div class="page-shell">
+<header class="brand-header">
+    <img
+        class="brand-logo"
+        src="pics/play_store_512.png"
+        alt="Meine Edelmetalle app logo"
+        width="112"
+        height="112"
+    >
+    <div>
+        <p class="brand-eyebrow">Privacy, Security & Legal</p>
+        <p class="brand-title">Meine Edelmetalle</p>
+        <p class="brand-subtitle">Datenschutzerklärung · Privacy Policy · Impressum · Legal Notice</p>
+    </div>
+</header>
+
+<div class="toolbar">
+    <div class="lang-toggle" role="group" aria-label="Language Switch">
+        <button id="btn-de" class="lang-btn" type="button">Deutsch</button>
+        <button id="btn-en" class="lang-btn" type="button">English</button>
+    </div>
 </div>
 
 <main>
     <section id="content-de" class="lang-content" lang="de">
         <h1>Datenschutzerklärung</h1>
-        <p class="meta">App: <strong>Meine Edelmetalle</strong> | Stand: Mai 2026</p>
+        <p class="meta">App: <strong>Meine Edelmetalle</strong> | Stand: 11. Dezember 2026</p>
 
         <h2>1. Verantwortlicher</h2>
         <p>
             Diese App wird privat betrieben. Der Verantwortliche im Sinne der DSGVO ist der Entwickler der App.
-            Bei Fragen zum Datenschutz wenden Sie sich bitte per E-Mail an:
-            <a href="mailto:schurik2386@gmail.com">schurik2386@gmail.com</a>
+            Bei Fragen zum Datenschutz nutzen Sie bitte die Kontaktangaben im Impressum.
         </p>
 
         <h2>2. Welche Daten werden erhoben?</h2>
         <p>
-            Die App <strong>erhebt keinerlei personenbezogene Daten</strong> der Nutzer. Es werden keine Namen,
-            E-Mail-Adressen, Standortdaten oder Gerätekennungen erfasst, gespeichert oder weitergegeben.
+            Die App speichert lokal eingegebene Portfolioangaben, darunter Metall, Menge, Kaufpreis, Beschreibung,
+            Reinheit, Besitzerangabe und Notizen sowie App-Einstellungen. Der Entwickler betreibt in der Release-App
+            kein Analyse-, Tracking- oder Werbesystem und erhält diese Portfolio- oder Kontaktdaten nicht. Bei externen
+            Kurs- und Statistikabfragen wird jedoch eine Verbindung zu
+            den jeweiligen Anbietern hergestellt. Dabei werden technisch erforderliche Verbindungsdaten, insbesondere
+            die IP-Adresse und Anfragezeit, an den jeweiligen Anbieter übermittelt und können dort nach dessen
+            Datenschutzbestimmungen protokolliert werden.
         </p>
 
         <h2>3. Lokal gespeicherte Daten</h2>
         <p>
-            Alle Daten (z. B. eingegebene Edelmetall-Positionen und App-Einstellungen) werden
-            <strong>ausschließlich lokal auf dem Gerät des Nutzers</strong> in einer SQLite-Datenbank (Room)
-            gespeichert. Diese Daten verlassen das Gerät nicht und werden nicht an den Entwickler oder
-            Dritte übertragen.
+            Portfolio-Positionen und App-Einstellungen werden <strong>lokal auf dem Gerät</strong> in einer
+            SQLite-Datenbank (Room) beziehungsweise im App-Speicher abgelegt. Im Release-Standalone-Modus werden
+            Portfolio-Positionen nicht an den Entwickler oder die Kursanbieter übertragen. Vom Nutzer exportierte
+            Dateien liegen außerhalb des App-Speichers und werden durch das Löschen in der App nicht entfernt.
         </p>
 
-        <h2>4. Externe Datenquellen (Preisdaten)</h2>
+        <h2>4. Externe Datenquellen</h2>
         <p>
-            Zur Anzeige von Edelmetallkursen ruft die App Marktpreise von <strong>Yahoo Finance</strong>
-            (<a href="https://finance.yahoo.com" target="_blank" rel="noopener noreferrer">finance.yahoo.com</a>) ab.
-            Dabei wird eine HTTPS-Verbindung zu den Servern von Yahoo Finance aufgebaut.
-            Yahoo Finance kann dabei technische Daten (z. B. IP-Adresse) protokollieren.
-            Bitte beachten Sie die Datenschutzrichtlinie von Yahoo Finance:
-            <a href="https://legal.yahoo.com/us/en/yahoo/privacy/index.html" target="_blank" rel="noopener noreferrer">yahoo.com/privacy</a>.
+            Für aktuelle Edelmetallpreise fragt die App <a href="https://api.edelmetalle.de/public.json" target="_blank" rel="noopener noreferrer">Edelmetalle.de</a> ab.
+            Historische Edelmetallkurse und ein möglicher Preis-Fallback stammen von
+            <a href="https://standardbullion.com/market-data" target="_blank" rel="noopener noreferrer">Standard Bullion</a>.
+            Für historische USD/EUR-Umrechnung werden tägliche Wechselkurse von
+            <a href="https://frankfurter.dev/" target="_blank" rel="noopener noreferrer">Frankfurter</a> verwendet.
+            Frankfurter stellt diese Daten ohne Anmeldung oder API-Schlüssel aus offiziellen Zentralbankquellen bereit.
+            Makrodaten umfassen eine unabhängige DXY-Rekonstruktion von
+            <a href="https://exchangerate.dev/indices/dollar-index-api" target="_blank" rel="noopener noreferrer">exchangerate.dev</a>, tägliche Renditen des
+            <a href="https://home.treasury.gov/treasury-daily-interest-rate-xml-feed" target="_blank" rel="noopener noreferrer">U.S. Treasury</a> sowie US-Inflationsdaten der
+            <a href="https://api.worldbank.org/" target="_blank" rel="noopener noreferrer">World Bank</a> und gegebenenfalls des
+            <a href="https://www.bls.gov/" target="_blank" rel="noopener noreferrer">U.S. Bureau of Labor Statistics</a>.
+            Die App sendet diesen Anbietern keine Portfolio-Positionen; die Anbieter erhalten dennoch die für HTTPS-Anfragen
+            erforderlichen technischen Verbindungsdaten und können diese gemäß ihren Datenschutzinformationen verarbeiten.
         </p>
         <p>
-            Die App übermittelt dabei <strong>keine personenbezogenen Daten</strong> an Yahoo Finance.
-            Es werden lediglich anonyme Kursabfragen für folgende Symbole gestellt:
-            Gold (GC=F), Silber (SI=F), Platin (PL=F), Palladium (PA=F).
+            Edelmetallpreise und Makrodaten sind indikativ und dienen nur der Information, nicht dem Handel oder der Abrechnung.
+            Die DXY-Anzeige ist eine unabhängige Rekonstruktion und kein offizieller ICE-Index. Die historische EUR-Umrechnung
+            verwendet die von Frankfurter bereitgestellte tägliche USD/EUR-Kursreihe.
+            Wenn optionale lokale Preisalarme aktiviert sind, prüft ein periodischer Hintergrunddienst (<code>WorkManager</code>)
+            bei bestehender Internetverbindung regelmäßig aktuelle Kurse der oben genannten Anbieter; Zielkurse und Portfoliodaten
+            werden dabei nicht an externe Server übertragen.
         </p>
+        <div class="source-note">
+            <strong>Standard Bullion – Nutzungshinweis:</strong> Die kostenfreien Daten werden gemäß den
+            <a href="https://standardbullion.com/market-data" target="_blank" rel="noopener noreferrer">veröffentlichten Nutzungsbedingungen</a>
+            mit sichtbarer, anklickbarer Kennzeichnung „Data by Standard Bullion“ verwendet. Eine Weitergabe des
+            unverarbeiteten Feeds zur Weiterveräußerung oder Massenverbreitung findet nicht statt. Preise sind indikative
+            Händlerkurse und keine Aufforderung zum Kauf oder Verkauf. Die anonyme API-Grenze beträgt laut Anbieter
+            120 Anfragen pro Minute und IP-Adresse.
+        </div>
 
         <h2>5. Berechtigungen</h2>
         <p>Die App benötigt folgende Android-Berechtigungen:</p>
         <ul>
-            <li><strong>INTERNET</strong> - für den Abruf der Marktpreise von Yahoo Finance</li>
+            <li><strong>INTERNET</strong> - für Kurs-, Wechselkurs- und Statistikdaten der oben genannten Anbieter</li>
             <li><strong>ACCESS_NETWORK_STATE</strong> - zur Prüfung der Internetverbindung</li>
             <li><strong>USE_BIOMETRIC</strong> - optional, ausschließlich für die App-Sperre per Fingerabdruck oder Gesichtserkennung (nur wenn der Nutzer diese Funktion aktiviert)</li>
+            <li><strong>POST_NOTIFICATIONS</strong> - optional (ab Android 13), ausschließlich zur Anzeige lokaler Preisalarm-Benachrichtigungen, wenn der Nutzer einen Preisalarm anlegt</li>
         </ul>
         <p>
             Die biometrische Authentifizierung ist vollständig optional und kann jederzeit in den Einstellungen deaktiviert werden.
@@ -122,19 +278,22 @@
 
         <h2>7. Datenweitergabe an Dritte</h2>
         <p>
-            Es findet <strong>keine Weitergabe von Daten an Dritte</strong> statt. Die App verkauft, vermietet
-            oder teilt keinerlei Nutzerdaten.
+            Portfolio-Daten werden im Release-Standalone-Modus nicht an Dritte gesendet. Die oben beschriebenen
+            Datenanbieter erhalten technische Verbindungsdaten, wenn die App ihre öffentlichen Daten-Endpunkte abfragt.
+            Der Debug-/Entwicklungsbuild kann zusätzlich mit einem konfigurierten Entwicklungsbackend kommunizieren;
+            dieser Modus ist nicht für Endnutzer bestimmt.
         </p>
 
         <h2>8. Datensicherheit</h2>
         <p>
-            Alle Netzwerkkommunikation der App erfolgt ausschließlich über <strong>HTTPS (TLS)</strong>
-            verschlüsselte Verbindungen. Lokal gespeicherte Daten sind durch die Android-Systemsicherheit
-            (App-Sandbox) geschützt.
+            Die Release-App ruft externe Datenquellen über <strong>HTTPS (TLS)</strong> ab. Der ausschließlich für
+            Entwicklung vorgesehene Debug-Build kann mit einem konfigurierten lokalen Backend auch unverschlüsseltes
+            HTTP verwenden und ist nicht für Endnutzer bestimmt. Lokal gespeicherte Daten sind durch die Android-
+            Systemsicherheit (App-Sandbox) geschützt. App-Backups und Geräteübertragungen sind ausgeschlossen.
         </p>
         <p>
             Wird die optionale App-Sperre per PIN aktiviert, wird die PIN <strong>niemals im Klartext gespeichert</strong>.
-            Stattdessen wird ein sicherer Hash-Wert (SHA-256 mit individuellem Salt) lokal auf dem Gerät abgelegt.
+            Stattdessen wird ein mit PBKDF2-HMAC-SHA256 und individuellem Zufallssalt abgeleiteter Hash lokal auf dem Gerät abgelegt.
             Bei Nutzung der biometrischen Sperre wird ein kryptografischer Schlüssel im
             <strong>Android Keystore</strong> (hardware-backed, sofern vom Gerät unterstützt) verwaltet.
             Biometrische Rohdaten werden zu keiner Zeit von der App verarbeitet oder gespeichert.
@@ -148,9 +307,10 @@
 
         <h2>10. Ihre Rechte (DSGVO)</h2>
         <p>
-            Da die App keine personenbezogenen Daten erhebt oder speichert, entfallen die typischen DSGVO-Rechte
-            (Auskunft, Löschung, Berichtigung) in der Praxis. Sollten Sie dennoch Fragen haben, wenden Sie sich an:
-            <a href="mailto:schurik2386@gmail.com">schurik2386@gmail.com</a>
+            Portfolioangaben werden lokal auf dem Gerät gespeichert; technische Verbindungsdaten können bei den
+            externen Anbietern anfallen. Lokale App-Daten können in den Einstellungen gelöscht werden; dabei bleiben
+            die ausgewählte Sprache und vom Nutzer exportierte Dateien erhalten. Gegenüber externen Anbietern gelten
+            deren Auskunfts- und Löschwege. Für Fragen oder Anliegen nutzen Sie bitte die Kontaktangaben im Impressum.
         </p>
 
         <h2>11. Änderungen dieser Datenschutzerklärung</h2>
@@ -186,54 +346,73 @@
         </section>
 
         <hr style="margin-top: 40px; border: none; border-top: 1px solid #ddd;">
-        <p class="fine-print">Meine Edelmetalle App &middot; Version 1.0.0 &middot; Stand Mai 2026</p>
+        <p class="fine-print">Meine Edelmetalle App &middot; Version 1.0.2 (versionCode 5) &middot; Stand 11. Dezember 2026</p>
     </section>
 
     <section id="content-en" class="lang-content" lang="en">
         <h1>Privacy Policy</h1>
-        <p class="meta">App: <strong>Meine Edelmetalle</strong> | Last updated: May 2026</p>
+        <p class="meta">App: <strong>Meine Edelmetalle</strong> | Last updated: December 11, 2026</p>
 
         <h2>1. Controller</h2>
         <p>
             This app is operated privately. The controller within the meaning of the GDPR is the app developer.
-            If you have questions about privacy, contact:
-            <a href="mailto:schurik2386@gmail.com">schurik2386@gmail.com</a>
+            If you have questions about privacy, please use the contact details in the Legal Notice.
         </p>
 
         <h2>2. What data is collected?</h2>
         <p>
-            The app <strong>does not collect any personal data</strong>. No names, email addresses,
-            location data, or device identifiers are recorded, stored, or shared.
+            The release app has no analytics, tracking, or advertising system, and the developer does not receive
+            portfolio or contact data. When the app requests external price or statistical data, it connects to the
+            relevant provider. Technically necessary connection data, especially the IP address and request time, is
+            sent to that provider and may be logged under its privacy policy.
         </p>
 
         <h2>3. Locally stored data</h2>
         <p>
-            All data (for example, entered precious metal positions and app settings) is stored
-            <strong>exclusively locally on the user's device</strong> in a SQLite database (Room).
-            This data does not leave the device and is not transmitted to the developer or third parties.
+            Portfolio positions and app settings are stored <strong>locally on the device</strong> in a SQLite
+            database (Room) or app storage. In release standalone mode, portfolio positions are not sent to the
+            developer or price providers. Files exported by the user are outside app storage and are not removed
+            when app data is deleted.
         </p>
 
-        <h2>4. External data sources (price data)</h2>
+        <h2>4. External data sources</h2>
         <p>
-            To display precious metal prices, the app requests market data from <strong>Yahoo Finance</strong>
-            (<a href="https://finance.yahoo.com" target="_blank" rel="noopener noreferrer">finance.yahoo.com</a>).
-            This establishes an HTTPS connection to Yahoo Finance servers.
-            Yahoo Finance may log technical data (for example, IP address).
-            Please refer to Yahoo Finance privacy policy:
-            <a href="https://legal.yahoo.com/us/en/yahoo/privacy/index.html" target="_blank" rel="noopener noreferrer">yahoo.com/privacy</a>.
+            Current precious-metal prices are requested from <a href="https://api.edelmetalle.de/public.json" target="_blank" rel="noopener noreferrer">Edelmetalle.de</a>.
+            Historical metal prices and a possible price fallback come from
+            <a href="https://standardbullion.com/market-data" target="_blank" rel="noopener noreferrer">Standard Bullion</a>.
+            Historical USD/EUR conversion uses daily exchange rates from
+            <a href="https://frankfurter.dev/" target="_blank" rel="noopener noreferrer">Frankfurter</a>.
+            Frankfurter provides the data without authentication or an API key from official central-bank sources.
+            Macro data includes an independent DXY reconstruction from
+            <a href="https://exchangerate.dev/indices/dollar-index-api" target="_blank" rel="noopener noreferrer">exchangerate.dev</a>, daily yields from the
+            <a href="https://home.treasury.gov/treasury-daily-interest-rate-xml-feed" target="_blank" rel="noopener noreferrer">U.S. Treasury</a>, and U.S. inflation data from the
+            <a href="https://api.worldbank.org/" target="_blank" rel="noopener noreferrer">World Bank</a> and, where applicable, the
+            <a href="https://www.bls.gov/" target="_blank" rel="noopener noreferrer">U.S. Bureau of Labor Statistics</a>.
+            The app does not send portfolio positions to these providers; however, providers receive the technical connection
+            data required for HTTPS requests and may process it under their privacy notices.
         </p>
         <p>
-            The app <strong>does not transmit personal data</strong> to Yahoo Finance.
-            It only sends anonymous price requests for these symbols:
-            Gold (GC=F), Silver (SI=F), Platinum (PL=F), Palladium (PA=F).
+            Metal prices and macro data are indicative and informational, not for trading or settlement. The DXY display is an
+            independent reconstruction, not the official ICE index. Historical EUR conversion uses the daily USD/EUR
+            series provided by Frankfurter.
+            When optional local price alerts are configured, a periodic background worker (<code>WorkManager</code>) checks
+            current prices from the providers above while online; alert targets and portfolio data are never sent to external servers.
         </p>
+        <div class="source-note">
+            <strong>Standard Bullion usage notice:</strong> The free data is used under the provider's
+            <a href="https://standardbullion.com/market-data" target="_blank" rel="noopener noreferrer">published terms of use</a>,
+            with a visible, clickable “Data by Standard Bullion” attribution. The raw feed is not redistributed for
+            resale or bulk delivery. Prices are indicative dealer quotes, not an offer to buy or sell. The provider
+            currently limits anonymous requests to 120 per minute per IP address.
+        </div>
 
         <h2>5. Permissions</h2>
         <p>The app requires the following Android permissions:</p>
         <ul>
-            <li><strong>INTERNET</strong> - to retrieve market prices from Yahoo Finance</li>
+            <li><strong>INTERNET</strong> - to retrieve price, exchange-rate, and statistical data from the providers listed above</li>
             <li><strong>ACCESS_NETWORK_STATE</strong> - to check internet connectivity</li>
             <li><strong>USE_BIOMETRIC</strong> - optional, only for app lock by fingerprint or face recognition (only when enabled by the user)</li>
+            <li><strong>POST_NOTIFICATIONS</strong> - optional (Android 13+), only to display local price-alert notifications when the user creates an alert</li>
         </ul>
         <p>
             Biometric authentication is fully optional and can be disabled at any time in settings.
@@ -249,18 +428,21 @@
 
         <h2>7. Data sharing with third parties</h2>
         <p>
-            <strong>No data is shared with third parties</strong>. The app does not sell, rent,
-            or share user data.
+            Portfolio data is not sent to third parties in release standalone mode. The data providers listed above receive
+            technical connection data when the app requests their public data endpoints. Debug/development builds may also
+            communicate with a configured development backend; this mode is not intended for end users.
         </p>
 
         <h2>8. Data security</h2>
         <p>
-            All app network communication uses encrypted <strong>HTTPS (TLS)</strong> connections.
-            Locally stored data is protected by Android system security (app sandbox).
+            The release app retrieves external data over <strong>HTTPS (TLS)</strong>. The debug build, intended only
+            for development, may use unencrypted HTTP to a configured local backend and is not intended for end users.
+            Locally stored data is protected by Android system security (app sandbox). App backups and device-to-device
+            transfers are excluded by the Android configuration.
         </p>
         <p>
             If optional PIN lock is enabled, the PIN is <strong>never stored in plaintext</strong>.
-            A secure hash value (SHA-256 with individual salt) is stored locally on the device.
+            A hash derived with PBKDF2-HMAC-SHA256 and an individual random salt is stored locally on the device.
             When biometric lock is used, a cryptographic key is managed in the
             <strong>Android Keystore</strong> (hardware-backed where supported).
             Raw biometric data is never processed or stored by the app.
@@ -273,9 +455,10 @@
 
         <h2>10. Your rights (GDPR)</h2>
         <p>
-            Since the app does not collect or store personal data, common GDPR rights
-            (access, deletion, rectification) generally do not apply in practice. If you still have questions, contact:
-            <a href="mailto:schurik2386@gmail.com">schurik2386@gmail.com</a>
+            Portfolio details are stored locally on the device; technical connection data may be processed by external
+            providers. Local app data can be deleted in settings; the selected language and files exported by the user
+            remain. Requests concerning data held by external providers are subject to their access and deletion
+            channels. For questions or requests, please use the contact details in the Legal Notice.
         </p>
 
         <h2>11. Changes to this Privacy Policy</h2>
@@ -311,9 +494,10 @@
         </section>
 
         <hr style="margin-top: 40px; border: none; border-top: 1px solid #ddd;">
-        <p class="fine-print">Meine Edelmetalle App &middot; Version 1.0.0 &middot; Updated May 2026</p>
+        <p class="fine-print">Meine Edelmetalle App &middot; Version 1.0.2 (versionCode 5) &middot; Updated December 11, 2026</p>
     </section>
 </main>
+</div>
 
 <script>
     (function () {
